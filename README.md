@@ -71,6 +71,12 @@ docker build -t pillpal .
 docker run --rm -p 8000:8000 --env-file .env pillpal
 ```
 
+### Hosted demo on Render
+
+The repository includes a Docker Blueprint with a health check and a free web service. Import this repository as a Blueprint and enter a project-scoped key in Render’s secret field for `OPENAI_API_KEY`. Render passes the secret only to the backend. The configured model is `gpt-4.1-mini`.
+
+The deployed service limits model attempts to 60 per rolling hour in its single Uvicorn process. Label excerpts remain available after that limit. Process restarts reset the counter. The OpenAI project should have its own usage controls.
+
 ## Sources
 
 - [openFDA Drug Labeling API](https://open.fda.gov/apis/drug/label/)

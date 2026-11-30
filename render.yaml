@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: pillpal-mahika
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-4.1-mini
+      - key: PILLPAL_GENERATIONS_PER_HOUR
+        value: "60"
